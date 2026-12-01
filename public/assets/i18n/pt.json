@@ -8,17 +8,17 @@
       "headlineNoun2": "laranjeiras",
       "headlineVerb1": "Construo",
       "headlineVerb2": "Cuido de",
-      "p1Rest": "com Node, JS e TS, nascido na Espanha e vivendo entre a Extremadura e o Alentejo Português, apaixonado por uma alentejana maravilhosa. Construo aplicações web escaláveis com JavaScript, TypeScript, o framework adequado no frontend, e Node.js e Express no backend.",
-      "p1Strong": "Desenvolvedor Full Stack",
-      "p2": "Clean Code e SOLID não são palavras da moda — são o mínimo exigível. Fora do trabalho, opero meu próprio homelab, como fã de Raspberry Pi e usuário de Cloudflare, com Docker e Home Assistant, porque a autonomia tecnológica também é uma filosofia de vida.",
+      "p1Rest": "com Node, JS e TS, nascido em Espanha e a viver entre a Extremadura e o Alentejo português, apaixonado por uma alentejana maravilhosa. Construo aplicações web escaláveis com JavaScript, TypeScript, o framework adequado no frontend, e Node.js e Express no backend.",
+      "p1Strong": "Programador Full Stack",
+      "p2": "Clean Code e SOLID não são palavras da moda — são o mínimo exigível. Fora do trabalho, opero o meu próprio homelab, como fã de Raspberry Pi e utilizador de Cloudflare, com Docker e Home Assistant, porque a autonomia tecnológica também é uma filosofia de vida.",
       "p3": "Mas esta estrutura não se sustentaria sem a base de tudo: a minha mãe. A sua abnegação e força inabalável são a força motriz que me ensinou a ser, antes de mais, uma boa pessoa. Com ela aprendi a não desistir de nada e a compreender que o carácter se constrói na perseverança. Ela é a raiz da minha integridade.",
       "p4": "E quando não estou à frente de um ecrã, levo uma vida no campo: cuido de laranjeiras, vinhas, oliveiras e da horta. Sou eletricista, mecânico, pedreiro, montador, canalizador e aprendiz de serralheiro (o artista de verdade e quem me ensinou tudo é o meu pai). A paciência de um ciclo anual reeduca a forma como escrevo código e transforma a forma como quero viver neste mundo.",
       "p4Founder": "Fundador da RootDevs.",
       "sig": "Francisco Javier"
     },
-    "description": "Desenvolvedor Full Stack na Sngular, baseado na Espanha. Construo aplicações web escaláveis com TypeScript, Vue e Angular no frontend, e Node.js e Express no backend. Clean Code e SOLID não são palavras da moda — são o mínimo exigível. Fora do trabalho, opero meu próprio homelab com Raspberry Pi, Docker e Home Assistant, porque a autonomia tecnológica também é uma filosofia de vida. E quando não estou à frente de um ecrã, cuido de vinhas e oliveiras. Fundador da RootDevs.",
+    "description": "Programador Full Stack na Sngular, sediado em Espanha. Construo aplicações web escaláveis com TypeScript, Vue e Angular no frontend, e Node.js e Express no backend. Clean Code e SOLID não são palavras da moda — são o mínimo exigível. Fora do trabalho, opero o meu próprio homelab com Raspberry Pi, Docker e Home Assistant, porque a autonomia tecnológica também é uma filosofia de vida. E quando não estou à frente de um ecrã, cuido de vinhas e oliveiras. Fundador da RootDevs.",
     "domainIn": {
-      "desc": "Usuário Linux. Homelab self-hosted com Raspberry Pi e Docker. Entusiasta da orquestração de agentes IA generativa — Claude, MCP e automação inteligente. Home Assistant para tudo que pisca.",
+      "desc": "Utilizador de Linux. Homelab self-hosted com Raspberry Pi e Docker. Entusiasta da orquestração de agentes de IA generativa — Claude, MCP e automação inteligente. Home Assistant para tudo o que pisca.",
       "items": {
         "claude": { "name": "Claude · Agentes MCP", "tag": "AI" },
         "docker": { "name": "Docker + Compose", "tag": "CONTAINERS" },
@@ -32,7 +32,7 @@
       "tab": "Infraestrutura"
     },
     "domainSw": {
-      "desc": "Aplicações web com TypeScript usando Vue, React, Angular e Lit — conforme o projeto. Vanilla JS quando a situação pede. No backend, Node.js e Express.",
+      "desc": "Aplicações web com TypeScript, com Vue, React, Angular e Lit — consoante o projeto. Vanilla JS quando a situação o pede. No backend, Node.js e Express.",
       "items": {
         "angular21": { "name": "Angular 21", "tag": "FRAMEWORK" },
         "jsTs": { "name": "JavaScript · TypeScript", "tag": "LANGUAGE" },
@@ -45,7 +45,7 @@
       "tab": "Software"
     },
     "domainTi": {
-      "desc": "Agricultura de baixo insumo externo. Laranjeiras, oliveiras e vinhas geridos com critério de regeneração do solo. Menos insumos, mais observação. A paciência de um ciclo anual reeduca o modo como escrevo código.",
+      "desc": "Agricultura de baixo insumo externo. Laranjeiras, oliveiras e vinhas geridas com critério de regeneração do solo. Menos insumos, mais observação. A paciência de um ciclo anual reeduca o modo como escrevo código.",
       "items": {
         "huerta": { "name": "Horta", "tag": "CULTIVO" },
         "naranjos": { "name": "Laranjeiras", "tag": "CULTIVO" },
@@ -59,15 +59,15 @@
     },
     "domains": {
       "code": {
-        "description": "Aplicações web com TypeScript usando Vue, React, Angular e Lit conforme o projeto. Vanilla JS quando a situação pede. Node.js e Express no backend.",
+        "description": "Aplicações web com TypeScript, com Vue, React, Angular e Lit consoante o projeto. Vanilla JS quando a situação o pede. Node.js e Express no backend.",
         "title": "Software"
       },
       "infra": {
-        "description": "Usuário Linux. Homelab com Raspberry Pi, Docker e serviços self-hosted. Entusiasta da orquestração de agentes de IA generativa — Claude, MCP e automação inteligente.",
+        "description": "Utilizador de Linux. Homelab com Raspberry Pi, Docker e serviços self-hosted. Entusiasta da orquestração de agentes de IA generativa — Claude, MCP e automação inteligente.",
         "title": "Infraestrutura"
       },
       "nature": {
-        "description": "Agricultura de baixo insumo externo. Vinhedos e oliveiras geridos com critério de regeneração do solo.",
+        "description": "Agricultura de baixo insumo externo. Vinhas e oliveiras geridas com critério de regeneração do solo.",
         "title": "Terra"
       },
       "title": "DOMÍNIOS"
@@ -90,7 +90,7 @@
       "role": {
         "k": "CARGO",
         "note": "· especialista Angular",
-        "v": "Desenvolvedor Full Stack"
+        "v": "Programador Full Stack"
       },
       "since": {
         "k": "DESDE",
@@ -110,7 +110,7 @@
       },
       "repos": {
         "label": "Repos públicos",
-        "note": "Experimentos, ferramentas, testes — tudo no GitHub."
+        "note": "Experiências, ferramentas, testes — tudo no GitHub."
       },
       "years": {
         "label": "Anos em frontend",
@@ -124,25 +124,25 @@
   },
   "blog": {
     "backToList": "Voltar ao blog",
-    "error": "Erro ao carregar os posts do blog. Por favor, tente novamente mais tarde.",
+    "error": "Erro ao carregar os artigos do blog. Tenta novamente mais tarde.",
     "expandImage": "AMPLIAR",
-    "expandVideo": "Ver em tela cheia",
+    "expandVideo": "Ver em ecrã inteiro",
     "label": "BLOG",
-    "loading": "Buscando as últimas novidades...",
-    "noResults": "Nenhum post encontrado correspondente aos seus critérios.",
+    "loading": "A procurar as últimas novidades...",
+    "noResults": "Nenhum artigo corresponde à tua pesquisa.",
     "notFound": "Artigo não encontrado.",
     "pagination": {
-      "next": "Próximo",
+      "next": "Seguinte",
       "page": "Página",
       "prev": "Anterior"
     },
     "posts": {
       "angular21": {
-        "excerpt": "Explorando como rxResource e linkedSignal mudam a forma como construímos aplicações reativas.",
+        "excerpt": "Como o rxResource e o linkedSignal mudam a forma como construímos aplicações reativas.",
         "title": "Angular 21: A Revolução de Signals"
       },
       "cybersecurity": {
-        "excerpt": "Protegendo suas aplicações com OIDC, JWT e as melhores práticas para 2026.",
+        "excerpt": "Proteger as tuas aplicações com OIDC, JWT e as melhores práticas para 2026.",
         "title": "Segurança Web Moderna"
       },
       "framed-by-santi": {
@@ -155,7 +155,7 @@
       },
       "graffiti-ui": {
         "excerpt": "Um mergulho profundo no CSS glassmorphism, efeitos neon e padrões de design urbano.",
-        "title": "Construindo UI Urbana e Graffiti"
+        "title": "Construir UI Urbana e Graffiti"
       },
       "performance": {
         "excerpt": "Como alcançar ciclos de testes ultrarrápidos e pontuações Lighthouse de 100%.",
@@ -163,14 +163,14 @@
       },
       "prettier-multiconsultora": {
         "excerpt": "Como Prettier, Husky e lint-staged eliminam as guerras de estilo em repositórios com múltiplas consultorias sem sacrificar o histórico do Git.",
-        "title": "Código Impecável em Equipes <em>Multi-Consultoria</em>."
+        "title": "Código Impecável em Equipas <em>Multi-Consultoria</em>."
       },
       "pwa-evolution": {
         "excerpt": "O que há de novo em service workers, capacidades offline e notificações web push.",
         "title": "Evolução do PWA em 2026"
       },
       "typescript-tips": {
-        "excerpt": "Dominando mapped types, conditional types e utility types para um código mais limpo.",
+        "excerpt": "Dominar mapped types, conditional types e utility types para um código mais limpo.",
         "title": "Padrões Avançados de TypeScript"
       },
       "youtube-hdmi-audio": {
@@ -179,16 +179,16 @@
       }
     },
     "readingTime": "{{ minutes }} MIN DE LEITURA",
-    "searchPlaceholder": "Pesquisar posts...",
+    "searchPlaceholder": "Pesquisar artigos...",
     "title": "Dev Insights",
-    "toc": "NESTE POST",
+    "toc": "NESTE ARTIGO",
     "videoCompanion": "/ VIDEO COMPANION",
     "watchVideo": "Ver vídeo"
   },
   "card": {
     "eyebrow": "Olá, sou",
     "hola": "Olá!!",
-    "location": "ESPAÑA · REMOTE",
+    "location": "ESPANHA · REMOTO",
     "scanLabel": "~/DIGITALIZA",
     "tagline": "FULL STACK · WEB · DEVELOPER",
     "title": "FULL STACK DEVELOPER · ANGULAR · NODE"
@@ -197,7 +197,7 @@
     "cancel": "Cancelar",
     "confirm": "Confirmar",
     "error": "Ocorreu um erro",
-    "loading": "Carregando..."
+    "loading": "A carregar..."
   },
   "contact": {
     "available": "DISPONÍVEL PARA PROJETOS",
@@ -206,11 +206,11 @@
     "form": {
       "email": "EMAIL",
       "emailInvalid": "Email inválido",
-      "emailPlaceholder": "tu@email.com",
+      "emailPlaceholder": "o-teu@email.com",
       "errorMsg": "Não foi possível enviar a mensagem. Tenta novamente.",
       "errorTitle": "Algo correu mal",
       "message": "MENSAGEM",
-      "messagePlaceholder": "Diga-me, com o que podemos colaborar? ...",
+      "messagePlaceholder": "Diz-me: em que podemos colaborar? ...",
       "messageRequired": "A mensagem é obrigatória",
       "name": "NOME",
       "namePlaceholder": "O teu nome",
@@ -228,7 +228,7 @@
     },
     "heading1": "Fala-me sobre o teu",
     "heading2": "próximo projeto",
-    "intro": "Diga-me o que está a construir, tenho interesse em projetos bem elaborados, especialmente se forem colaborativos ou open source. <br /><br/>Acredito em arquiteturas limpas e em tomar decisões acertadas: o problema dita a ferramenta, e não o contrário...",
+    "intro": "Diz-me o que estás a construir. Tenho interesse em projetos bem elaborados, especialmente se forem colaborativos ou open source. <br /><br/>Acredito em arquiteturas limpas e em tomar decisões acertadas: o problema dita a ferramenta, e não o contrário...",
     "label": "CONTACTO",
     "terminalCmd": "echo \"Escreve-me\"",
     "types": {
@@ -242,12 +242,12 @@
   },
   "hero": {
     "creative": "Creative",
-    "ctaContact": "Fale comigo",
-    "ctaPortfolio": "Ver Portfolio",
-    "portraitAlt": "Francisco Javier - Tecnologo criativo e FullStack Web Master",
-    "scroll": "Role e explore",
+    "ctaContact": "Fala comigo",
+    "ctaPortfolio": "Ver Portfólio",
+    "portraitAlt": "Francisco Javier - Tecnólogo criativo e FullStack Web Master",
+    "scroll": "Desliza e explora",
     "subtitle": "Criando experiências digitais de alto desempenho com as ferramentas certas. Alta performance, baixa latência.",
-    "tagline": "Desenvolvedor Criativo",
+    "tagline": "Programador Criativo",
     "technologist": "Technologist",
     "title": "& FullStack Web Master"
   },
@@ -257,7 +257,7 @@
     "hireMe": "Vamos falar",
     "projects": "Projetos",
     "tech": "Stack",
-    "testimonials": "Depoimentos"
+    "testimonials": "Testemunhos"
   },
   "projects": {
     "detail": {
@@ -265,7 +265,7 @@
       "impact": "Impacto",
       "kicker": {
         "caseStudy": "Case Study",
-        "inProgress": "Em Progresso"
+        "inProgress": "Em curso"
       },
       "notFound": "Projeto não encontrado."
     },
@@ -281,18 +281,18 @@
     "mimacrame": {
       "description": "E-commerce artesanal com Clean Architecture, catálogo multilingue e experiência visual premium focada no detalhe.",
       "detail": {
-        "impact": "Plataforma em produção gerando vendas reais. Destaca-se pelo seu código imaculado, testabilidade e uma arquitetura frontend robusta pronta para escalar, refletindo o rigor de um desenvolvimento profissional e sustentável.",
+        "impact": "Plataforma em produção, com vendas reais. Destaca-se pelo seu código imaculado, testabilidade e uma arquitetura frontend robusta pronta para escalar, refletindo o rigor de um desenvolvimento profissional e sustentável.",
         "longDescription": "Mi Macramé Studio é um e-commerce desenvolvido com Angular 21 e Firebase. O código segue princípios de Clean Architecture e Feature-Driven Development, garantindo modularidade e manutenibilidade a longo prazo. Integra Stripe para pagamentos, Signals para o estado reativo sem Zone.js e suporte i18n completo. Todo o projeto é submetido a regras rígidas de linter (ESLint/Prettier) que asseguram um padrão de código excecional. A interface, implementada com SCSS BEM e design mobile-first, demonstra um cuidado obsessivo com a acessibilidade, animações fluidas e experiência de utilizador."
       },
       "title": "Mi Macramé Studio"
     },
     "portfolio": {
-      "description": "Portfolio pessoal demonstrando Angular 21 zoneless, regras de linter rigorosas, micro-interações e Clean Code.",
+      "description": "Portfólio pessoal que demonstra Angular 21 zoneless, regras de linter rigorosas, micro-interações e Clean Code.",
       "detail": {
         "impact": "Um laboratório de melhores práticas da indústria: desde a organização rigorosa de ficheiros até à utilização de APIs modernas do browser. É a prova tangível da minha paixão pelo detalhe, performance e excelência técnica.",
-        "longDescription": "Desenvolvido em Angular 21 em modo 100% zoneless usando Signals, este portfolio é uma declaração sobre como o software moderno deve ser escrito. A base de código conta com regras de ESLint personalizadas para ordenar imports e decoradores, assegurando uma leitura cristalina. Incorpora View Transitions API, animações complexas (CSS Tilt 3D, Magnetic Buttons) manipuladas de forma ótima, suporte multilingue, semântica HTML impecável e otimização extrema de assets (WebP/Lazy loading), tudo estruturado numa arquitetura altamente escalável."
+        "longDescription": "Desenvolvido em Angular 21 em modo 100% zoneless com Signals, este portfólio é uma declaração sobre como o software moderno deve ser escrito. A base de código conta com regras de ESLint personalizadas para ordenar imports e decoradores, assegurando uma leitura cristalina. Incorpora View Transitions API, animações complexas (CSS Tilt 3D, Magnetic Buttons) manipuladas de forma ótima, suporte multilingue, semântica HTML impecável e otimização extrema de assets (WebP/Lazy loading), tudo estruturado numa arquitetura altamente escalável."
       },
-      "title": "Portfolio Pessoal"
+      "title": "Portfólio Pessoal"
     },
     "readPost": "Ler o artigo",
     "title": "Projetos em Destaque",
@@ -301,13 +301,13 @@
     "viewDetail": "Ver Detalhes"
   },
   "techStack": {
-    "centerMeta": "MINHAS FERRAMENTAS",
+    "centerMeta": "AS MINHAS FERRAMENTAS",
     "centerTag": "Versátil",
-    "footQuote": "O problema dita a ferramenta — não ao contrário.",
+    "footQuote": "O problema dita a ferramenta — e não o contrário.",
     "hotSwappable": "HOT-SWAPPABLE",
     "kicker": "tech stack · constelação viva",
     "label": "TECH STACK",
-    "lead": "O framework não manda. O problema sim. Meu stack é o que cada projeto precisar — e tudo que orbita aqui tem tempo em produção.",
+    "lead": "O framework não manda. O problema sim. O meu stack é o que cada projeto precisar — e tudo o que orbita aqui tem tempo em produção.",
     "loyaltyLine": "SEM LEALDADE · MUITO RESPEITO",
     "title": "Modern Workflow",
     "workStyle": "Estilo de trabalho",
@@ -315,11 +315,11 @@
   },
   "testimonials": {
     "aria": {
-      "dot": "Depoimento {{ number }}",
-      "navigation": "Navegação de depoimentos",
-      "next": "Próximo depoimento",
-      "previous": "Depoimento anterior",
-      "progress": "Progresso dos depoimentos"
+      "dot": "Testemunho {{ number }}",
+      "navigation": "Navegação dos testemunhos",
+      "next": "Testemunho seguinte",
+      "previous": "Testemunho anterior",
+      "progress": "Progresso dos testemunhos"
     },
     "heading": "O que dizem.",
     "label": "FEEDBACK",
