@@ -6,16 +6,16 @@
       <div class="cv__bar-start">
         <button class="cv__back" type="button" (click)="goBack()">
           <span aria-hidden="true">←</span>
-          Volver
+          {{ cv().labels.back }}
         </button>
         <span class="cv__mono cv__bar-path">
           rootdevs.es /
           <b>cv</b>
-          · actualizado 11/2026
+          · {{ cv().labels.updated }}
         </span>
       </div>
       <div class="cv__downloads">
-        @for (link of cv.downloads; track link.href; let first = $first) {
+        @for (link of cv().downloads; track link.href; let first = $first) {
         <a class="cv__download" download [class.cv__download--primary]="first" [href]="link.href">
           {{ link.label }}
         </a>
@@ -25,24 +25,24 @@
 
     <header class="cv__hero">
       <div class="cv__hero-text">
-        <p class="cv__eyebrow cv__mono">{{ cv.headlineMeta }}</p>
+        <p class="cv__eyebrow cv__mono">{{ cv().headlineMeta }}</p>
         <h1 class="cv__name">
-          {{ cv.name.given }}
-          <em>{{ cv.name.family }}</em>
+          {{ cv().name.given }}
+          <em>{{ cv().name.family }}</em>
         </h1>
-        <p class="cv__role">{{ cv.role }}</p>
+        <p class="cv__role">{{ cv().role }}</p>
         <p class="cv__thesis">
-          {{ cv.thesis.intro }}
-          <strong>{{ cv.thesis.emphasis }}</strong>
-          {{ cv.thesis.outro }}
+          {{ cv().thesis.intro }}
+          <strong>{{ cv().thesis.emphasis }}</strong>
+          {{ cv().thesis.outro }}
         </p>
         <p class="cv__contact cv__mono">
-          @for (item of cv.contact; track item) {
+          @for (item of cv().contact; track item) {
           <span>{{ item }}</span>
           }
         </p>
         <ul class="cv__profiles cv__mono">
-          @for (link of cv.profiles; track link.href) {
+          @for (link of cv().profiles; track link.href) {
           <li>
             <span>{{ link.label }}</span>
             <a rel="noopener noreferrer" target="_blank" [href]="link.href">
@@ -54,37 +54,39 @@
       </div>
       <figure class="cv__portrait">
         <img
-          alt="Retrato de Francisco Javier Antúnez"
           fetchpriority="high"
           height="600"
           sizes="(max-width: 760px) 92vw, 460px"
           src="assets/images/fj-900.webp"
           srcset="assets/images/fj-640.webp 640w, assets/images/fj-900.webp 900w"
           width="900"
+          [alt]="cv().labels.portraitAlt"
         />
-        <figcaption>{{ cv.portraitCaption }}</figcaption>
+        <figcaption>{{ cv().portraitCaption }}</figcaption>
       </figure>
     </header>
 
     <section class="cv__section" aria-labelledby="cv-perfil">
-      <div class="cv__sec-head"><h2 id="cv-perfil">Perfil</h2></div>
-      <p class="cv__lede">{{ cv.profile }}</p>
+      <div class="cv__sec-head">
+        <h2 id="cv-perfil">{{ cv().labels.sections.profile.title }}</h2>
+      </div>
+      <p class="cv__lede">{{ cv().profile }}</p>
     </section>
 
     <section class="cv__section" aria-labelledby="cv-trabajo">
       <div class="cv__sec-head">
-        <h2 id="cv-trabajo">Trabajo público</h2>
-        <p class="cv__mono">Código abierto y en producción. Se puede comprobar.</p>
+        <h2 id="cv-trabajo">{{ cv().labels.sections.work.title }}</h2>
+        <p class="cv__mono">{{ cv().labels.sections.work.note }}</p>
       </div>
       <div class="cv__proof">
-        @for (project of cv.projects; track project.title) { @if (project.isFeatured) {
+        @for (project of cv().projects; track project.title) { @if (project.isFeatured) {
         <ng-container
           [ngTemplateOutlet]="projectCard"
           [ngTemplateOutletContext]="{ $implicit: project }"
         />
         } }
         <div class="cv__side">
-          @for (project of cv.projects; track project.title) { @if (!project.isFeatured) {
+          @for (project of cv().projects; track project.title) { @if (!project.isFeatured) {
           <ng-container
             [ngTemplateOutlet]="projectCard"
             [ngTemplateOutletContext]="{ $implicit: project }"
@@ -96,11 +98,11 @@
 
     <section class="cv__section" aria-labelledby="cv-capacidades">
       <div class="cv__sec-head">
-        <h2 id="cv-capacidades">Qué hago</h2>
-        <p class="cv__mono">Por capacidad, no por framework.</p>
+        <h2 id="cv-capacidades">{{ cv().labels.sections.capabilities.title }}</h2>
+        <p class="cv__mono">{{ cv().labels.sections.capabilities.note }}</p>
       </div>
       <div class="cv__caps">
-        @for (cap of cv.capabilities; track cap.title) {
+        @for (cap of cv().capabilities; track cap.title) {
         <div class="cv__cap" [class.cv__cap--lead]="cap.isHighlighted">
           <h3>
             {{ cap.title }}
@@ -121,14 +123,15 @@
 
     <section class="cv__section" aria-labelledby="cv-experiencia">
       <div class="cv__sec-head">
-        <h2 id="cv-experiencia">Experiencia</h2>
-        <p class="cv__mono">git log, lo último arriba.</p>
+        <h2 id="cv-experiencia">{{ cv().labels.sections.experience.title }}</h2>
+        <p class="cv__mono">{{ cv().labels.sections.experience.note }}</p>
       </div>
       <div class="cv__log">
-        @for (job of cv.experience; track job.startDate) {
+        @for (job of cv().experience; track job.startDate) {
         <article class="cv__commit" [class.cv__commit--past]="job.isBeforeSoftware">
           <p class="cv__when cv__mono">
-            {{ job.startDate }} – {{ job.endDate }}
+            {{ job.startDate }} – {{ job.endDate === 'present' ? cv().labels.present : job.endDate
+            }}
             <span class="cv__type">{{ job.commitLabel }}</span>
           </p>
           <div>
@@ -152,11 +155,11 @@
 
     <section class="cv__section" aria-labelledby="cv-voces">
       <div class="cv__sec-head">
-        <h2 id="cv-voces">Lo que dicen</h2>
-        <p class="cv__mono">Recomendaciones públicas en LinkedIn.</p>
+        <h2 id="cv-voces">{{ cv().labels.sections.testimonials.title }}</h2>
+        <p class="cv__mono">{{ cv().labels.sections.testimonials.note }}</p>
       </div>
       <div class="cv__voices">
-        @for (voice of cv.testimonials; track voice.author) {
+        @for (voice of cv().testimonials; track voice.author) {
         <blockquote>
           <p>“{{ voice.quote }}”</p>
           <cite>
@@ -170,9 +173,9 @@
 
     <div class="cv__facts">
       <div>
-        <h2>Formación</h2>
+        <h2>{{ cv().labels.sections.education.title }}</h2>
         <ul>
-          @for (item of cv.education; track item.title) {
+          @for (item of cv().education; track item.title) {
           <li>
             <b>{{ item.title }}</b>
             <br />
@@ -182,9 +185,9 @@
         </ul>
       </div>
       <div>
-        <h2>Idiomas</h2>
+        <h2>{{ cv().labels.sections.languages.title }}</h2>
         <ul>
-          @for (item of cv.languages; track item.title) {
+          @for (item of cv().languages; track item.title) {
           <li>
             <b>{{ item.title }}</b>
             · {{ item.detail }}
@@ -193,9 +196,9 @@
         </ul>
       </div>
       <div>
-        <h2>Cómo trabajo</h2>
+        <h2>{{ cv().labels.sections.workStyle.title }}</h2>
         <ul>
-          @for (item of cv.workStyle; track item) {
+          @for (item of cv().workStyle; track item) {
           <li>{{ item }}</li>
           }
         </ul>

@@ -1,9 +1,17 @@
 import { Location, NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, ViewEncapsulation } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  ViewEncapsulation,
+} from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 
-import { CV_DATA } from '@features/cv/cv.data';
+import { LanguageStore } from '@core/store/language.store';
+import { CV_DATA, DEFAULT_CV_LANG } from '@features/cv/cv.data';
 import { FooterComponent } from '@features/footer/footer.component';
 import { NavComponent } from '@features/nav/nav.component';
 
@@ -18,6 +26,7 @@ import { NavComponent } from '@features/nav/nav.component';
   templateUrl: './cv.page.html',
 })
 export class CvPageComponent {
+  private readonly languageStore = inject(LanguageStore);
   private readonly location = inject(Location);
   private readonly meta = inject(Meta);
   private readonly router = inject(Router);
@@ -25,14 +34,15 @@ export class CvPageComponent {
 
   private readonly openedFromAnotherPage = !!this.router.currentNavigation()?.previousNavigation;
 
-  protected readonly cv = CV_DATA;
+  protected readonly cv = computed(
+    () => CV_DATA[this.languageStore.currentLang()] ?? CV_DATA[DEFAULT_CV_LANG]
+  );
 
   constructor() {
-    this.title.setTitle('CV · Francisco Javier Antúnez Durán — Senior Frontend Developer');
-    this.meta.updateTag({
-      content:
-        'Curriculum de Francisco Javier Antúnez Durán, Senior Frontend Developer: TypeScript, Angular, React, Vue y Lit, testing, rendimiento y desarrollo asistido por IA. Descarga en PDF.',
-      name: 'description',
+    effect(() => {
+      const { metaDescription, pageTitle } = this.cv().labels;
+      this.title.setTitle(pageTitle);
+      this.meta.updateTag({ content: metaDescription, name: 'description' });
     });
   }
 
@@ -41,6 +51,7 @@ export class CvPageComponent {
       this.location.back();
       return;
     }
+
     void this.router.navigateByUrl('/');
   }
 }

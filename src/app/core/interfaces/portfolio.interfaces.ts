@@ -104,7 +104,8 @@ export interface CvExperience {
   bullets: string[];
   clientAndLocation?: string;
   commitLabel: string;
-  endDate: MonthYear | 'actualidad';
+  /** 'present' marks the current job; each language renders it with `labels.present`. */
+  endDate: MonthYear | 'present';
   handwrittenNote?: string;
   isBeforeSoftware?: boolean;
   role: string;
@@ -128,6 +129,33 @@ export interface CvThesis {
   outro: string;
 }
 
+export interface CvSectionLabel {
+  note?: string;
+  title: string;
+}
+
+/** Interface text of the /cv page and of cv.md, kept next to the content it frames. */
+export interface CvLabels {
+  back: string;
+  linksPrefix: string;
+  metaDescription: string;
+  pageTitle: string;
+  portraitAlt: string;
+  present: string;
+  sections: {
+    capabilities: CvSectionLabel;
+    education: CvSectionLabel;
+    experience: CvSectionLabel;
+    languages: CvSectionLabel;
+    profile: CvSectionLabel;
+    testimonials: CvSectionLabel;
+    work: CvSectionLabel;
+    workStyle: CvSectionLabel;
+  };
+  technologiesPrefix: string;
+  updated: string;
+}
+
 export interface CvData {
   capabilities: CvCapability[];
   contact: string[];
@@ -135,6 +163,7 @@ export interface CvData {
   education: CvFactItem[];
   experience: CvExperience[];
   headlineMeta: string;
+  labels: CvLabels;
   languages: CvFactItem[];
   name: { family: string; given: string };
   portraitCaption: string;
