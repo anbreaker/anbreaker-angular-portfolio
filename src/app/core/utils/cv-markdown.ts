@@ -12,7 +12,9 @@ export function buildCvMarkdown({ cv, siteUrl }: CvMarkdownOptions): string {
   const absolute = (href: string): string => (href.startsWith('/') ? `${siteUrl}${href}` : href);
   const link = ({ displayText, href, label }: CvLink): string =>
     `[${displayText ?? label}](${absolute(href)})`;
-  const tagLine = (tags: string[]): string => `Tecnologías: ${tags.join(', ')}`;
+  const { labels } = cv;
+  const { sections } = labels;
+  const tagLine = (tags: string[]): string => `${labels.technologiesPrefix}: ${tags.join(', ')}`;
 
   return [
     `# ${cv.name.given} ${cv.name.family}`,
@@ -28,11 +30,11 @@ export function buildCvMarkdown({ cv, siteUrl }: CvMarkdownOptions): string {
     '',
     cv.downloads.map(link).join(' · '),
     '',
-    '## Perfil',
+    `## ${sections.profile.title}`,
     '',
     cv.profile,
     '',
-    '## Trabajo público',
+    `## ${sections.work.title}`,
     '',
     ...cv.projects.flatMap((project) => [
       `### ${project.title}`,
@@ -44,10 +46,10 @@ export function buildCvMarkdown({ cv, siteUrl }: CvMarkdownOptions): string {
         : []),
       tagLine(project.tags),
       '',
-      `Enlaces: ${project.links.map(link).join(' · ')}`,
+      `${labels.linksPrefix}: ${project.links.map(link).join(' · ')}`,
       '',
     ]),
-    '## Qué hago',
+    `## ${sections.capabilities.title}`,
     '',
     ...cv.capabilities.flatMap((capability) => [
       `### ${capability.title} (${capability.subtitle})`,
@@ -57,32 +59,37 @@ export function buildCvMarkdown({ cv, siteUrl }: CvMarkdownOptions): string {
       tagLine(capability.tags),
       '',
     ]),
-    '## Experiencia',
+    `## ${sections.experience.title}`,
     '',
     ...cv.experience.flatMap((job) => [
       `### ${job.role}`,
       '',
-      [`${job.startDate} – ${job.endDate}`, job.clientAndLocation].filter(Boolean).join(' · '),
+      [
+        `${job.startDate} – ${job.endDate === 'present' ? labels.present : job.endDate}`,
+        job.clientAndLocation,
+      ]
+        .filter(Boolean)
+        .join(' · '),
       '',
       ...job.bullets.map((bullet) => `- ${bullet}`),
       '',
       ...(job.handwrittenNote ? [`_${job.handwrittenNote}_`, ''] : []),
     ]),
-    '## Lo que dicen',
+    `## ${sections.testimonials.title}`,
     '',
     ...cv.testimonials.flatMap((voice) => [
       `> “${voice.quote}” — ${voice.author}, ${voice.role}`,
       '',
     ]),
-    '## Formación',
+    `## ${sections.education.title}`,
     '',
     ...cv.education.map((item) => `- ${item.title}${item.detail ? ` · ${item.detail}` : ''}`),
     '',
-    '## Idiomas',
+    `## ${sections.languages.title}`,
     '',
     ...cv.languages.map((item) => `- ${item.title}${item.detail ? `: ${item.detail}` : ''}`),
     '',
-    '## Cómo trabajo',
+    `## ${sections.workStyle.title}`,
     '',
     ...cv.workStyle.map((item) => `- ${item}`),
     '',
