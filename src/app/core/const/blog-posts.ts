@@ -9,6 +9,20 @@ export const BLOG_AUTHOR: BlogAuthor = {
 export const BLOG_POSTS: BlogPost[] = [
   {
     author: BLOG_AUTHOR,
+    date: '2026-12-22',
+    excerptKey: 'blog.posts.natal-2026.excerpt',
+    id: '5',
+    imageUrl: {
+      en: '/assets/images/blog/natal2026/cover.webp',
+      es: '/assets/images/blog/natal2026/cover.webp',
+      pt: '/assets/images/blog/natal2026/cover.webp',
+    },
+    slug: 'how-i-built-natal-2026',
+    tags: ['Angular', 'Web Crypto', 'View Transitions', 'AI'],
+    titleKey: 'blog.posts.natal-2026.title',
+  },
+  {
+    author: BLOG_AUTHOR,
     date: '2026-11-18',
     excerptKey: 'blog.posts.google-timeline-gps.excerpt',
     id: '4',
