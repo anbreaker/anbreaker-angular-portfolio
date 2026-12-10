@@ -1,4 +1,12 @@
-import type { CvData, CvLink } from '../interfaces/portfolio.interfaces';
+import type {
+  CvCapability,
+  CvData,
+  CvExperience,
+  CvFactItem,
+  CvLink,
+  CvProject,
+  CvTestimonial,
+} from '../interfaces/portfolio.interfaces';
 
 export const CV_MARKDOWN_PATH = 'cv.md';
 
@@ -7,84 +15,81 @@ export interface CvMarkdownOptions {
   siteUrl: string;
 }
 
+/** A Markdown paragraph; `undefined` and empty blocks are skipped, so optional content needs no branching. */
+type Block = string | undefined;
+
+const blocks = (...items: Block[]): string => items.filter(Boolean).join('\n\n');
+
+const list = (items: string[]): string => items.map((item) => `- ${item}`).join('\n');
+
+const section = (title: string, ...body: Block[]): string => blocks(`## ${title}`, ...body);
+
+const factLine =
+  (separator: string) =>
+  ({ detail, title }: CvFactItem): string =>
+    detail ? `${title}${separator}${detail}` : title;
+
 /** Builds /cv.md, the plain-text CV for AI agents that cannot run the /cv page. */
 export function buildCvMarkdown({ cv, siteUrl }: CvMarkdownOptions): string {
+  const { labels } = cv;
+  const { sections } = labels;
+
   const absolute = (href: string): string => (href.startsWith('/') ? `${siteUrl}${href}` : href);
   const link = ({ displayText, href, label }: CvLink): string =>
     `[${displayText ?? label}](${absolute(href)})`;
-  const tagLine = (tags: string[]): string => `Tecnologías: ${tags.join(', ')}`;
+  const tagLine = (tags: string[]): string => `${labels.technologiesPrefix}: ${tags.join(', ')}`;
 
-  return [
-    `# ${cv.name.given} ${cv.name.family}`,
-    '',
-    cv.role,
-    '',
-    cv.headlineMeta,
-    '',
-    `${cv.thesis.intro} **${cv.thesis.emphasis}** ${cv.thesis.outro}`,
-    '',
-    ...cv.contact.map((item) => `- ${item}`),
-    ...cv.profiles.map((profile) => `- ${profile.label}: ${link(profile)}`),
-    '',
-    cv.downloads.map(link).join(' · '),
-    '',
-    '## Perfil',
-    '',
-    cv.profile,
-    '',
-    '## Trabajo público',
-    '',
-    ...cv.projects.flatMap((project) => [
+  const header = (): string =>
+    blocks(
+      `# ${cv.name.given} ${cv.name.family}`,
+      cv.role,
+      cv.headlineMeta,
+      `${cv.thesis.intro} **${cv.thesis.emphasis}** ${cv.thesis.outro}`,
+      list([...cv.contact, ...cv.profiles.map((profile) => `${profile.label}: ${link(profile)}`)]),
+      cv.downloads.map(link).join(' · ')
+    );
+
+  const projectBlock = (project: CvProject): string =>
+    blocks(
       `### ${project.title}`,
-      '',
       project.description,
-      '',
-      ...(project.stats
-        ? [...project.stats.map((stat) => `- ${stat.value} ${stat.label}`), '']
-        : []),
+      project.stats && list(project.stats.map(({ label, value }) => `${value} ${label}`)),
       tagLine(project.tags),
-      '',
-      `Enlaces: ${project.links.map(link).join(' · ')}`,
-      '',
-    ]),
-    '## Qué hago',
-    '',
-    ...cv.capabilities.flatMap((capability) => [
+      `${labels.linksPrefix}: ${project.links.map(link).join(' · ')}`
+    );
+
+  const capabilityBlock = (capability: CvCapability): string =>
+    blocks(
       `### ${capability.title} (${capability.subtitle})`,
-      '',
       capability.description,
-      '',
-      tagLine(capability.tags),
-      '',
-    ]),
-    '## Experiencia',
-    '',
-    ...cv.experience.flatMap((job) => [
+      tagLine(capability.tags)
+    );
+
+  const jobBlock = (job: CvExperience): string => {
+    const endDate = job.endDate === 'present' ? labels.present : job.endDate;
+
+    return blocks(
       `### ${job.role}`,
-      '',
-      [`${job.startDate} – ${job.endDate}`, job.clientAndLocation].filter(Boolean).join(' · '),
-      '',
-      ...job.bullets.map((bullet) => `- ${bullet}`),
-      '',
-      ...(job.handwrittenNote ? [`_${job.handwrittenNote}_`, ''] : []),
-    ]),
-    '## Lo que dicen',
-    '',
-    ...cv.testimonials.flatMap((voice) => [
-      `> “${voice.quote}” — ${voice.author}, ${voice.role}`,
-      '',
-    ]),
-    '## Formación',
-    '',
-    ...cv.education.map((item) => `- ${item.title}${item.detail ? ` · ${item.detail}` : ''}`),
-    '',
-    '## Idiomas',
-    '',
-    ...cv.languages.map((item) => `- ${item.title}${item.detail ? `: ${item.detail}` : ''}`),
-    '',
-    '## Cómo trabajo',
-    '',
-    ...cv.workStyle.map((item) => `- ${item}`),
-    '',
-  ].join('\n');
+      [`${job.startDate} – ${endDate}`, job.clientAndLocation].filter(Boolean).join(' · '),
+      list(job.bullets),
+      job.handwrittenNote && `_${job.handwrittenNote}_`
+    );
+  };
+
+  const quoteBlock = ({ author, quote, role }: CvTestimonial): string =>
+    `> “${quote}” — ${author}, ${role}`;
+
+  const document = blocks(
+    header(),
+    section(sections.profile.title, cv.profile),
+    section(sections.work.title, ...cv.projects.map(projectBlock)),
+    section(sections.capabilities.title, ...cv.capabilities.map(capabilityBlock)),
+    section(sections.experience.title, ...cv.experience.map(jobBlock)),
+    section(sections.testimonials.title, ...cv.testimonials.map(quoteBlock)),
+    section(sections.education.title, list(cv.education.map(factLine(' · ')))),
+    section(sections.languages.title, list(cv.languages.map(factLine(': ')))),
+    section(sections.workStyle.title, list(cv.workStyle))
+  );
+
+  return `${document}\n`;
 }

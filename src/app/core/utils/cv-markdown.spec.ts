@@ -1,8 +1,11 @@
-import { CV_DATA } from '@features/cv/cv.data';
+import { CV_DATA as CV_DATA_BY_LANG } from '@features/cv/cv.data';
 
 import { buildCvMarkdown, CV_MARKDOWN_PATH } from './cv-markdown';
 
 import { describe, expect, it } from 'vitest';
+
+// cv.md is published in Spanish only.
+const CV_DATA = CV_DATA_BY_LANG.es;
 
 const markdown = buildCvMarkdown({ cv: CV_DATA, siteUrl: 'https://example.dev' });
 const headings = (level: string): string[] =>
@@ -37,7 +40,8 @@ describe('buildCvMarkdown', () => {
   it('lists every job with its dates and every bullet', () => {
     for (const job of CV_DATA.experience) {
       expect(markdown).toContain(`### ${job.role}`);
-      expect(markdown).toContain(`${job.startDate} – ${job.endDate}`);
+      const end = job.endDate === 'present' ? 'actualidad' : job.endDate;
+      expect(markdown).toContain(`${job.startDate} – ${end}`);
       for (const bullet of job.bullets) {
         expect(markdown).toContain(`- ${bullet}`);
       }

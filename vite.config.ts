@@ -11,7 +11,7 @@ import { buildLlmsTxt, LLMS_TXT_PATH } from './src/app/core/utils/llms-txt';
 import { buildPostHtml, postHtmlPath } from './src/app/core/utils/post-html';
 import { buildRssFeed, RSS_FEED_LANGS, rssFeedPath } from './src/app/core/utils/rss-feed';
 import { buildSitemap, SITEMAP_PATH } from './src/app/core/utils/sitemap';
-import { CV_DATA } from './src/app/features/cv/cv.data';
+import { CV_DATA, DEFAULT_CV_LANG } from './src/app/features/cv/cv.data';
 import { PROJECTS_DATA } from './src/app/features/projects/projects.data';
 
 const environmentFileByMode: Record<string, string> = {
@@ -92,7 +92,7 @@ function cvMarkdown(): Plugin {
     generateBundle(): void {
       this.emitFile({
         fileName: CV_MARKDOWN_PATH,
-        source: buildCvMarkdown({ cv: CV_DATA, siteUrl: SITE_URL }),
+        source: buildCvMarkdown({ cv: CV_DATA[DEFAULT_CV_LANG], siteUrl: SITE_URL }),
         type: 'asset',
       });
     },
