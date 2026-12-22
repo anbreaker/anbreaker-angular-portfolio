@@ -6,14 +6,15 @@ I had two clear conditions: **zero cost** (it is a project among friends, nothin
 
 This post is about how I built it with AI agents without giving up on quality. The numbers, taken from the repository:
 
-- ⏱️ **About 23 hours** from the first commit (9 December, 10:18) to the last one (10 December, 09:24).
+- ⏱️ **About 23 hours** for the core, from the first commit (9 December, 10:18) to the next morning; then tweaks and new greetings until 16 December.
 - 🚀 **In production on the same day, the 9th**, on its own subdomain.
-- 🔀 **63 commits** and **35 pull requests**; every change goes through `develop` and then `main`.
-- 🧪 **14 test files** with **70 cases**.
-- 🔐 **11 encrypted greetings**; none of them is in plain text, either in git or on the published site.
+- 🔀 **79 commits** and **45 pull requests**; every change goes through `develop` and then `main`.
+- 🧪 **18 test files** with **105 cases**.
+- 🔐 **12 encrypted greetings**; none of them is in plain text, either in git or on the published site.
 - 🌍 **Three languages**: Spanish, English and European Portuguese.
 
-> 🖼️ **TODO (image):** commits per hour on 9 December chart, dark and light versions
+<img class="theme-img theme-img--dark" src="/assets/images/blog/natal2026/commits_EN_dark.webp" srcset="/assets/images/blog/natal2026/commits_EN_dark-800.webp 800w, /assets/images/blog/natal2026/commits_EN_dark.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="Bar chart of commits per hour on 9 December 2026, 57 in total: 1 at 10:00, 5 at 11:00, 6 at 12:00, 5 at 13:00, none at 14:00 and 15:00, 7 at 16:00, 3 at 17:00, none at 18:00, 9 at 19:00, 3 at 20:00, 12 at 21:00 (the busiest hour) and 6 at 22:00">
+<img class="theme-img theme-img--light" src="/assets/images/blog/natal2026/commits_EN_light.webp" srcset="/assets/images/blog/natal2026/commits_EN_light-800.webp 800w, /assets/images/blog/natal2026/commits_EN_light.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="Bar chart of commits per hour on 9 December 2026, 57 in total: 1 at 10:00, 5 at 11:00, 6 at 12:00, 5 at 13:00, none at 14:00 and 15:00, 7 at 16:00, 3 at 17:00, none at 18:00, 9 at 19:00, 3 at 20:00, 12 at 21:00 (the busiest hour) and 6 at 22:00">
 
 ---
 
@@ -26,7 +27,7 @@ The workflow has rules:
 - **ODD (Organic-Driven Development):** small changes are made directly; big ones, like the encryption or the scene, get a task document with my requirements copied word for word. When I said *"we must think about how to make something more secure than last year, but without having to use a backend"*, that sentence was written down as is, and every task was checked against it.
 - **Engram, persistent memory:** decisions and my corrections are kept between sessions. If I correct something one day, the agent does not repeat the mistake the next day.
 - **Tests first:** every rule starts with a failing test. The encryption, the route guard and the script that builds the greetings all have their own tests.
-- **Gitflow with pull requests:** nothing reaches `main` without going through `develop`. That is why there are 35 PRs for 28 work commits.
+- **Gitflow with pull requests:** nothing reaches `main` without going through `develop`. That is why there are 45 PRs for 34 work commits.
 - **Independent verification where it hurts:** encryption is the part where a mistake is invisible at first sight, so a second agent checked it against the requirements before signing it off. It found that the key cost twice as much to compute as it needed to, and that was fixed with its own test.
 
 ---
@@ -37,12 +38,14 @@ This is the heart of the project. A static site serves everything to anyone: if 
 
 ### The code is the key
 
-Each person gets a code of five random words, like a passphrase. From that code, the browser computes two things:
+Each person gets a code of five random words, like a passphrase. From that code, the browser computes three things:
 
 1. **The name of the file** that holds their greeting.
 2. **The key** that decrypts it.
+3. **An open receipt**, used to count visits without knowing who makes them (more on that below).
 
-> 🖼️ **TODO (image):** flow diagram code → PBKDF2 → HKDF → file id + AES-GCM key, dark and light
+<img class="theme-img theme-img--dark" src="/assets/images/blog/natal2026/crypto-flow_EN_dark.webp" srcset="/assets/images/blog/natal2026/crypto-flow_EN_dark-800.webp 800w, /assets/images/blog/natal2026/crypto-flow_EN_dark.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="Diagram: the code is normalized and goes through PBKDF2-SHA-256 with 600,000 iterations and a salt, slow on purpose; the 256-bit master secret goes into HKDF-SHA-256, which is fast and uses a different label to produce the file id, the AES-GCM key and the open receipt. Everything happens in the browser with Web Crypto">
+<img class="theme-img theme-img--light" src="/assets/images/blog/natal2026/crypto-flow_EN_light.webp" srcset="/assets/images/blog/natal2026/crypto-flow_EN_light-800.webp 800w, /assets/images/blog/natal2026/crypto-flow_EN_light.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="Diagram: the code is normalized and goes through PBKDF2-SHA-256 with 600,000 iterations and a salt, slow on purpose; the 256-bit master secret goes into HKDF-SHA-256, which is fast and uses a different label to produce the file id, the AES-GCM key and the open receipt. Everything happens in the browser with Web Crypto">
 
 ```ts
 export const deriveGreetingSecrets = async (rawCode: string, { iterations, salt }: KdfParams) => {
@@ -69,7 +72,7 @@ Everything uses the browser's own [Web Crypto API](https://developer.mozilla.org
 ### Why PBKDF2 and then HKDF
 
 - **PBKDF2 with 600,000 iterations** is the [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#pbkdf2) recommendation for SHA-256. It is slow **on purpose**: whoever has the code pays once; whoever tries to guess it pays on every attempt.
-- **HKDF** splits that secret into two independent values (the file name and the key) with a different label for each. It is fast, because the expensive work is already done.
+- **HKDF** splits that secret into three independent values (the file name, the key and the receipt) with a different label for each. It is fast, because the expensive work is already done.
 
 Two details look minor and are not:
 
@@ -85,6 +88,17 @@ Two details look minor and are not:
 - It does not matter whether the code is typed with capitals, accents or spaces instead of hyphens: it is normalized (lowercase, no accents, hyphens between words) before anything is derived.
 
 And for anyone who arrives without a code, the "No code? See the greeting" link opens the general greeting through **the same encrypted flow**, with a code that is public on purpose. Every personal greeting keeps its own key.
+
+### Knowing it was opened, without spying on anyone
+
+Once it was live, I wanted to know whether each greeting had reached its person. That needed a piece of server, so I kept it minimal and off the critical path:
+
+- HKDF produces a third value, the **open receipt**, with its own label. Only someone with the code can compute it.
+- When the greeting opens, the browser sends the file name and the receipt to a Vercel function. The function only knows the **SHA-256 of each valid receipt**: it cannot rebuild either the code or the receipt, and it rejects anything that does not match.
+- For each greeting it stores three things in Upstash Redis (free plan): how many times it was opened, the first time and the last. **No IP, no cookies, no names.**
+- The browser does not wait for an answer: if the function fails, the greeting opens anyway. The dev server counts nothing, and an environment variable pauses counting without touching the code.
+
+For everything else I use Vercel Web Analytics, which does not use cookies either. The greetings still have no backend: the function only counts.
 
 ### How long does it take?
 
@@ -102,7 +116,9 @@ The visual idea came out of a design canvas with several directions. I picked th
 2. With a valid code, the tree lights switch on **from the bottom up**, glow, the star flashes and the camera moves in.
 3. The greeting appears over a blurred close-up of the lights, with a focus pull and the lines coming in one by one.
 
-> 🖼️ **TODO (image):** screenshots of the living room off, lit up and the greeting (no real content), mobile and desktop
+<p align="center"><a href="https://natal2026.rootdevs.es/" target="_blank" rel="noopener"><img src="/assets/images/blog/natal2026/scene-desktop_EN.webp" srcset="/assets/images/blog/natal2026/scene-desktop_EN-800.webp 800w, /assets/images/blog/natal2026/scene-desktop_EN.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="The scene on desktop: the living room with the lights off and the form, the lit tree, and the general greeting over the blurred lights"></a><br><em>On desktop: lights off, lights on and the greeting. Click to see it live.</em></p>
+
+<p align="center"><a href="https://natal2026.rootdevs.es/" target="_blank" rel="noopener"><img src="/assets/images/blog/natal2026/scene-mobile_EN.webp" srcset="/assets/images/blog/natal2026/scene-mobile_EN-800.webp 800w, /assets/images/blog/natal2026/scene-mobile_EN.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="The same sequence on mobile: the living room off with the form, the lit tree with its star glowing, and the general greeting"></a><br><em>And on mobile.</em></p>
 
 The transition between pages uses the Angular router's **View Transitions**:
 

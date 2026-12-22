@@ -6,14 +6,15 @@ Tinha duas condições claras: **custo zero** (é um projeto entre amigos, sem n
 
 Este post é sobre como o construí com agentes de IA sem abdicar da qualidade. Os números, tirados do repositório:
 
-- ⏱️ **Cerca de 23 horas** do primeiro commit (9 de dezembro, 10:18) ao último (10 de dezembro, 09:24).
+- ⏱️ **Cerca de 23 horas** para o núcleo, do primeiro commit (9 de dezembro, 10:18) à manhã seguinte; depois, ajustes e mensagens novas até 16 de dezembro.
 - 🚀 **Em produção no próprio dia 9**, no seu próprio subdomínio.
-- 🔀 **63 commits** e **35 pull requests**; cada alteração passa por `develop` e depois por `main`.
-- 🧪 **14 ficheiros de teste** com **70 casos**.
-- 🔐 **11 mensagens cifradas**; nenhuma está em claro, nem no git nem no site publicado.
+- 🔀 **79 commits** e **45 pull requests**; cada alteração passa por `develop` e depois por `main`.
+- 🧪 **18 ficheiros de teste** com **105 casos**.
+- 🔐 **12 mensagens cifradas**; nenhuma está em claro, nem no git nem no site publicado.
 - 🌍 **Três idiomas**: espanhol, inglês e português europeu.
 
-> 🖼️ **PENDENTE (imagem):** gráfico de commits por hora no dia 9 de dezembro, versões dark e light
+<img class="theme-img theme-img--dark" src="/assets/images/blog/natal2026/commits_PT_dark.webp" srcset="/assets/images/blog/natal2026/commits_PT_dark-800.webp 800w, /assets/images/blog/natal2026/commits_PT_dark.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="Gráfico de barras de commits por hora a 9 de dezembro de 2026, 57 no total: 1 às 10h, 5 às 11h, 6 às 12h, 5 às 13h, nenhum às 14h e 15h, 7 às 16h, 3 às 17h, nenhum às 18h, 9 às 19h, 3 às 20h, 12 às 21h (o pico) e 6 às 22h">
+<img class="theme-img theme-img--light" src="/assets/images/blog/natal2026/commits_PT_light.webp" srcset="/assets/images/blog/natal2026/commits_PT_light-800.webp 800w, /assets/images/blog/natal2026/commits_PT_light.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="Gráfico de barras de commits por hora a 9 de dezembro de 2026, 57 no total: 1 às 10h, 5 às 11h, 6 às 12h, 5 às 13h, nenhum às 14h e 15h, 7 às 16h, 3 às 17h, nenhum às 18h, 9 às 19h, 3 às 20h, 12 às 21h (o pico) e 6 às 22h">
 
 ---
 
@@ -26,7 +27,7 @@ O fluxo de trabalho tem regras:
 - **ODD (Organic-Driven Development):** as alterações pequenas fazem-se diretamente; as grandes, como a cifra ou a cena, têm um documento de tarefas com os meus requisitos copiados literalmente. Quando disse *"temos de pensar em como fazer algo mais seguro do que no ano passado, mas sem ter de usar um backend"*, essa frase ficou escrita tal e qual e cada tarefa foi verificada contra ela.
 - **Engram, memória persistente:** as decisões e as minhas correções ficam guardadas entre sessões. Se um dia corrijo alguma coisa, no dia seguinte o agente não repete o erro.
 - **Testes primeiro:** cada regra começa com um teste que falha. A cifra, o guard da rota e o script que gera as mensagens têm os seus próprios testes.
-- **Gitflow com pull requests:** nada chega a `main` sem passar por `develop`. É por isso que há 35 PRs para 28 commits de trabalho.
+- **Gitflow com pull requests:** nada chega a `main` sem passar por `develop`. É por isso que há 45 PRs para 34 commits de trabalho.
 - **Verificação independente onde dói:** a cifra é a parte em que um erro não se vê à primeira, por isso um segundo agente reviu-a contra os requisitos antes de a dar por boa. Descobriu que a chave custava o dobro do necessário a calcular, e isso foi corrigido com o respetivo teste.
 
 ---
@@ -37,12 +38,14 @@ Este é o coração do projeto. Um site estático serve tudo a qualquer pessoa: 
 
 ### O código é a chave
 
-Cada pessoa recebe um código de cinco palavras aleatórias, ao estilo de uma frase-passe. A partir desse código, o navegador calcula duas coisas:
+Cada pessoa recebe um código de cinco palavras aleatórias, ao estilo de uma frase-passe. A partir desse código, o navegador calcula três coisas:
 
 1. **O nome do ficheiro** onde está a sua mensagem.
 2. **A chave** que a decifra.
+3. **Um recibo de abertura**, que serve para contar visitas sem saber quem as faz (conto-te como mais abaixo).
 
-> 🖼️ **PENDENTE (imagem):** diagrama do fluxo código → PBKDF2 → HKDF → id do ficheiro + chave AES-GCM, dark e light
+<img class="theme-img theme-img--dark" src="/assets/images/blog/natal2026/crypto-flow_PT_dark.webp" srcset="/assets/images/blog/natal2026/crypto-flow_PT_dark-800.webp 800w, /assets/images/blog/natal2026/crypto-flow_PT_dark.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="Diagrama: o código é normalizado e passa por PBKDF2-SHA-256 com 600.000 iterações e sal, lento de propósito; o segredo mestre de 256 bits entra no HKDF-SHA-256, rápido, que obtém com uma etiqueta diferente o id do ficheiro, a chave AES-GCM e o recibo de abertura. Tudo acontece no navegador com Web Crypto">
+<img class="theme-img theme-img--light" src="/assets/images/blog/natal2026/crypto-flow_PT_light.webp" srcset="/assets/images/blog/natal2026/crypto-flow_PT_light-800.webp 800w, /assets/images/blog/natal2026/crypto-flow_PT_light.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="Diagrama: o código é normalizado e passa por PBKDF2-SHA-256 com 600.000 iterações e sal, lento de propósito; o segredo mestre de 256 bits entra no HKDF-SHA-256, rápido, que obtém com uma etiqueta diferente o id do ficheiro, a chave AES-GCM e o recibo de abertura. Tudo acontece no navegador com Web Crypto">
 
 ```ts
 export const deriveGreetingSecrets = async (rawCode: string, { iterations, salt }: KdfParams) => {
@@ -69,7 +72,7 @@ Tudo usa a [Web Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Web
 ### Porquê PBKDF2 e depois HKDF
 
 - **PBKDF2 com 600 000 iterações** é a recomendação da [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#pbkdf2) para SHA-256. É lento **de propósito**: a quem tem o código custa uma vez; a quem tenta adivinhá-lo custa em cada tentativa.
-- **HKDF** divide esse segredo em dois valores independentes (o nome do ficheiro e a chave) graças a uma etiqueta diferente para cada um. É rápido, porque o trabalho caro já está feito.
+- **HKDF** divide esse segredo em três valores independentes (o nome do ficheiro, a chave e o recibo) graças a uma etiqueta diferente para cada um. É rápido, porque o trabalho caro já está feito.
 
 Há dois pormenores que parecem menores e não são:
 
@@ -85,6 +88,17 @@ Há dois pormenores que parecem menores e não são:
 - Tanto faz escrever o código com maiúsculas, acentos ou espaços em vez de hífenes: é normalizado (minúsculas, sem acentos, hífenes entre palavras) antes de se derivar o que quer que seja.
 
 E para quem chega sem código, a ligação «Não tens código? Ver a mensagem» abre a mensagem geral pelo **mesmo fluxo cifrado**, com um código público de propósito. Cada mensagem pessoal mantém a sua própria chave.
+
+### Saber se a abriram, sem espiar ninguém
+
+Depois de a publicar, quis saber se cada mensagem tinha chegado ao destino. Isso pedia uma peça de servidor, por isso mantive-a mínima e fora do caminho crítico:
+
+- O HKDF obtém um terceiro valor, o **recibo de abertura**, com a sua própria etiqueta. Só o consegue calcular quem tem o código.
+- Ao abrir a mensagem, o navegador envia o nome do ficheiro e o recibo a uma função da Vercel. A função só conhece o **SHA-256 de cada recibo válido**: não consegue reconstruir nem o código nem o recibo, e rejeita tudo o que não bate certo.
+- Por cada mensagem guarda três dados no Upstash Redis (plano gratuito): quantas vezes foi aberta, a primeira vez e a última. **Nem IP, nem cookies, nem quem foi.**
+- O navegador não espera pela resposta: se a função falhar, a mensagem abre na mesma. O servidor de desenvolvimento não conta nada, e uma variável de ambiente pausa a contagem sem mexer no código.
+
+Para o resto das visitas uso o Vercel Web Analytics, que também não usa cookies. As mensagens continuam sem backend: a função só conta.
 
 ### E quanto tempo demora?
 
@@ -102,7 +116,9 @@ A ideia visual saiu de um quadro de design com várias direções. Escolhi a que
 2. Com um código válido, as luzes da árvore acendem-se **de baixo para cima**, brilham, a estrela cintila e a câmara aproxima-se.
 3. A mensagem aparece sobre um grande plano desfocado das luzes, com uma mudança de foco e as linhas a entrar uma a uma.
 
-> 🖼️ **PENDENTE (imagem):** capturas da sala apagada, acesa e da mensagem (sem conteúdo real), telemóvel e computador
+<p align="center"><a href="https://natal2026.rootdevs.es/" target="_blank" rel="noopener"><img src="/assets/images/blog/natal2026/scene-desktop_PT.webp" srcset="/assets/images/blog/natal2026/scene-desktop_PT-800.webp 800w, /assets/images/blog/natal2026/scene-desktop_PT.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="A cena no computador: a sala apagada com o formulário, a árvore acesa e a mensagem geral sobre as luzes desfocadas"></a><br><em>No computador: apagada, acesa e a mensagem. Clica para a veres ao vivo.</em></p>
+
+<p align="center"><a href="https://natal2026.rootdevs.es/" target="_blank" rel="noopener"><img src="/assets/images/blog/natal2026/scene-mobile_PT.webp" srcset="/assets/images/blog/natal2026/scene-mobile_PT-800.webp 800w, /assets/images/blog/natal2026/scene-mobile_PT.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="A mesma sequência no telemóvel: a sala apagada com o formulário, a árvore acesa com a estrela a brilhar e a mensagem geral"></a><br><em>E no telemóvel.</em></p>
 
 A transição entre páginas usa as **View Transitions** do router do Angular:
 

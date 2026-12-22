@@ -6,14 +6,15 @@ Tenía dos condiciones claras: **coste cero** (es un proyecto entre amigos, sin 
 
 Este post va de cómo la construí con agentes de IA sin renunciar a la calidad. Las cifras, sacadas del repositorio:
 
-- ⏱️ **Unas 23 horas** del primer commit (9 de diciembre, 10:18) al último (10 de diciembre, 09:24).
+- ⏱️ **Unas 23 horas** para el núcleo, del primer commit (9 de diciembre, 10:18) a la mañana siguiente; después, ajustes y felicitaciones nuevas hasta el 16 de diciembre.
 - 🚀 **En producción el mismo día 9**, en su propio subdominio.
-- 🔀 **63 commits** y **35 pull requests**; cada cambio pasa por `develop` y después por `main`.
-- 🧪 **14 archivos de test** con **70 casos**.
-- 🔐 **11 felicitaciones cifradas**; ninguna está en claro ni en git ni en la web publicada.
+- 🔀 **79 commits** y **45 pull requests**; cada cambio pasa por `develop` y después por `main`.
+- 🧪 **18 archivos de test** con **105 casos**.
+- 🔐 **12 felicitaciones cifradas**; ninguna está en claro ni en git ni en la web publicada.
 - 🌍 **Tres idiomas**: español, inglés y portugués de Portugal.
 
-> 🖼️ **PENDIENTE (imagen):** gráfico de commits por hora del 9 de diciembre, versiones dark y light
+<img class="theme-img theme-img--dark" src="/assets/images/blog/natal2026/commits_ES_dark.webp" srcset="/assets/images/blog/natal2026/commits_ES_dark-800.webp 800w, /assets/images/blog/natal2026/commits_ES_dark.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="Gráfico de barras de commits por hora del 9 de diciembre de 2026, 57 en total: 1 a las 10, 5 a las 11, 6 a las 12, 5 a las 13, ninguno a las 14 y 15, 7 a las 16, 3 a las 17, ninguno a las 18, 9 a las 19, 3 a las 20, 12 a las 21 (el pico) y 6 a las 22">
+<img class="theme-img theme-img--light" src="/assets/images/blog/natal2026/commits_ES_light.webp" srcset="/assets/images/blog/natal2026/commits_ES_light-800.webp 800w, /assets/images/blog/natal2026/commits_ES_light.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="Gráfico de barras de commits por hora del 9 de diciembre de 2026, 57 en total: 1 a las 10, 5 a las 11, 6 a las 12, 5 a las 13, ninguno a las 14 y 15, 7 a las 16, 3 a las 17, ninguno a las 18, 9 a las 19, 3 a las 20, 12 a las 21 (el pico) y 6 a las 22">
 
 ---
 
@@ -26,7 +27,7 @@ El flujo de trabajo tiene reglas:
 - **ODD (Organic-Driven Development):** los cambios pequeños se hacen directamente; los grandes, como el cifrado o la escena, llevan un documento de tareas con mis requisitos copiados literalmente. Cuando dije *"debemos pensar cómo poder hacer algo más seguro que el año pasado, pero sin tener que usar un backend"*, esa frase quedó escrita tal cual y cada tarea se comprobó contra ella.
 - **Engram, memoria persistente:** las decisiones y mis correcciones se guardan entre sesiones. Si un día corrijo algo, al día siguiente el agente no repite el error.
 - **Tests primero:** cada regla empieza con un test que falla. El cifrado, el guard de la ruta y el script que genera las felicitaciones tienen sus propios tests.
-- **Gitflow con pull requests:** nada llega a `main` sin pasar por `develop`. Por eso hay 35 PRs para 28 commits de trabajo.
+- **Gitflow con pull requests:** nada llega a `main` sin pasar por `develop`. Por eso hay 45 PRs para 34 commits de trabajo.
 - **Verificación independiente donde duele:** el cifrado es la parte en la que un error no se ve a simple vista, así que un segundo agente lo revisó contra los requisitos antes de darlo por bueno. Encontró que la clave costaba el doble de calcular de lo necesario, y se corrigió con su test.
 
 ---
@@ -37,12 +38,14 @@ Este es el corazón del proyecto. Una web estática lo sirve todo a cualquiera: 
 
 ### El código es la llave
 
-Cada persona recibe un código de cinco palabras al azar, del estilo de una frase de contraseña. A partir de ese código, el navegador calcula dos cosas:
+Cada persona recibe un código de cinco palabras al azar, del estilo de una frase de contraseña. A partir de ese código, el navegador calcula tres cosas:
 
 1. **El nombre del archivo** donde está su felicitación.
 2. **La clave** que la descifra.
+3. **Un recibo de apertura**, que sirve para contar visitas sin saber quién las hace (más abajo te cuento cómo).
 
-> 🖼️ **PENDIENTE (imagen):** diagrama del flujo código → PBKDF2 → HKDF → id del archivo + clave AES-GCM, dark y light
+<img class="theme-img theme-img--dark" src="/assets/images/blog/natal2026/crypto-flow_ES_dark.webp" srcset="/assets/images/blog/natal2026/crypto-flow_ES_dark-800.webp 800w, /assets/images/blog/natal2026/crypto-flow_ES_dark.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="Diagrama: el código se normaliza y pasa por PBKDF2-SHA-256 con 600.000 iteraciones y sal, lento a propósito; el secreto maestro de 256 bits entra en HKDF-SHA-256, rápido, que saca con una etiqueta distinta el id del archivo, la clave AES-GCM y el recibo de apertura. Todo ocurre en el navegador con Web Crypto">
+<img class="theme-img theme-img--light" src="/assets/images/blog/natal2026/crypto-flow_ES_light.webp" srcset="/assets/images/blog/natal2026/crypto-flow_ES_light-800.webp 800w, /assets/images/blog/natal2026/crypto-flow_ES_light.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="Diagrama: el código se normaliza y pasa por PBKDF2-SHA-256 con 600.000 iteraciones y sal, lento a propósito; el secreto maestro de 256 bits entra en HKDF-SHA-256, rápido, que saca con una etiqueta distinta el id del archivo, la clave AES-GCM y el recibo de apertura. Todo ocurre en el navegador con Web Crypto">
 
 ```ts
 export const deriveGreetingSecrets = async (rawCode: string, { iterations, salt }: KdfParams) => {
@@ -69,7 +72,7 @@ Todo usa la [Web Crypto API](https://developer.mozilla.org/es/docs/Web/API/Web_C
 ### Por qué PBKDF2 y después HKDF
 
 - **PBKDF2 con 600.000 iteraciones** es la recomendación de [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#pbkdf2) para SHA-256. Es lento **a propósito**: a quien tiene el código le cuesta una vez; a quien intenta adivinarlo le cuesta en cada intento.
-- **HKDF** reparte ese secreto en dos valores independientes (el nombre del archivo y la clave) gracias a una etiqueta distinta para cada uno. Es rápido, porque el trabajo caro ya está hecho.
+- **HKDF** reparte ese secreto en tres valores independientes (el nombre del archivo, la clave y el recibo) gracias a una etiqueta distinta para cada uno. Es rápido, porque el trabajo caro ya está hecho.
 
 Hay dos detalles que parecen menores y no lo son:
 
@@ -85,6 +88,17 @@ Hay dos detalles que parecen menores y no lo son:
 - Da igual escribir el código con mayúsculas, con tildes o con espacios en vez de guiones: se normaliza (minúsculas, sin tildes, guiones entre palabras) antes de derivar nada.
 
 Y para quien llegue sin código, el enlace «¿No tienes código?» abre la felicitación general por **el mismo flujo cifrado**, con un código público a propósito. Cada felicitación personal conserva su propia clave.
+
+### Saber si la abrieron, sin espiar a nadie
+
+Una vez publicada, quise saber si cada felicitación había llegado a su destino. Eso pedía una pieza de servidor, así que la mantuve mínima y fuera del camino crítico:
+
+- HKDF saca un tercer valor, el **recibo de apertura**, con su propia etiqueta. Solo puede calcularlo quien tiene el código.
+- Al abrir la felicitación, el navegador envía el nombre del archivo y el recibo a una función de Vercel. La función solo conoce el **SHA-256 de cada recibo válido**: no puede reconstruir ni el código ni el recibo, y rechaza todo lo que no encaje.
+- Por cada felicitación guarda tres datos en Upstash Redis (plan gratuito): cuántas veces se abrió, la primera vez y la última. **Ni IP, ni cookies, ni quién fue.**
+- El envío no espera respuesta: si la función falla, la felicitación se abre igual. El servidor de desarrollo no cuenta nada, y una variable de entorno pausa el conteo sin tocar el código.
+
+Para el resto de visitas uso Vercel Web Analytics, que tampoco usa cookies. Las felicitaciones siguen sin backend: la función solo cuenta.
 
 ### ¿Y cuánto tarda?
 
@@ -102,7 +116,9 @@ La idea visual salió de un lienzo de diseño con varias direcciones. Elegí la 
 2. Con un código válido, las luces del árbol se encienden **de abajo arriba**, brillan, destella la estrella y la cámara se acerca.
 3. La felicitación aparece sobre un primer plano desenfocado de las luces, con un cambio de foco y las líneas entrando una a una.
 
-> 🖼️ **PENDIENTE (imagen):** capturas del salón apagado, encendido y la felicitación (sin contenido real), móvil y escritorio
+<p align="center"><a href="https://natal2026.rootdevs.es/" target="_blank" rel="noopener"><img src="/assets/images/blog/natal2026/scene-desktop_ES.webp" srcset="/assets/images/blog/natal2026/scene-desktop_ES-800.webp 800w, /assets/images/blog/natal2026/scene-desktop_ES.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="La escena en escritorio: el salón apagado con el formulario, el árbol encendido y la felicitación general sobre las luces desenfocadas"></a><br><em>En escritorio: apagado, encendido y la felicitación. Haz clic para verla en vivo.</em></p>
+
+<p align="center"><a href="https://natal2026.rootdevs.es/" target="_blank" rel="noopener"><img src="/assets/images/blog/natal2026/scene-mobile_ES.webp" srcset="/assets/images/blog/natal2026/scene-mobile_ES-800.webp 800w, /assets/images/blog/natal2026/scene-mobile_ES.webp 1600w" sizes="(min-width: 1100px) 920px, min(100vw - 3rem, 752px)" alt="La misma secuencia en móvil: salón apagado con el formulario, árbol encendido con la estrella brillando y la felicitación general"></a><br><em>Y en móvil.</em></p>
 
 La transición entre páginas usa las **View Transitions** del router de Angular:
 
