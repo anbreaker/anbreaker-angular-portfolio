@@ -157,6 +157,10 @@
         "excerpt": "A deep dive into CSS glassmorphism, neon effects, and urban design patterns.",
         "title": "Building Urban & Graffiti UI"
       },
+      "natal-2026": {
+        "excerpt": "A static site with no backend and zero cost, where each person opens their own greeting with their own code: PBKDF2 and HKDF in the browser, View Transitions and a video with the logo added by ffmpeg.",
+        "title": "How I built natal-2026: an <em>encrypted</em> Christmas greeting"
+      },
       "performance": {
         "excerpt": "How to achieve lightning-fast testing cycles and 100% lighthouse scores.",
         "title": "Optimizing Angular with Vitest"
