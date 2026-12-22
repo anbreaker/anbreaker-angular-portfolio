@@ -157,6 +157,10 @@
         "excerpt": "Una inmersión profunda en el glassmorphism de CSS, efectos de neón y patrones de diseño urbano.",
         "title": "Construyendo UI Urbana y Graffiti"
       },
+      "natal-2026": {
+        "excerpt": "Una web estática, sin backend y a coste cero, donde cada persona abre su felicitación con su propio código: PBKDF2 y HKDF en el navegador, View Transitions y un vídeo con el logo puesto por ffmpeg.",
+        "title": "Cómo construí natal-2026: una felicitación de Navidad <em>cifrada</em>"
+      },
       "performance": {
         "excerpt": "Cómo lograr ciclos de prueba ultrarrápidos y puntuaciones Lighthouse del 100%.",
         "title": "Optimizando Angular con Vitest"

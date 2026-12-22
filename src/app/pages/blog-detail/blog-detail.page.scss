@@ -854,7 +854,8 @@
     color: var(--color-text);
   }
 
-  img {
+  img,
+  video {
     border-radius: var(--radius-card);
     height: auto;
     max-width: 100%;
